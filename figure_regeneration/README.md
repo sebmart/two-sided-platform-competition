@@ -1,5 +1,10 @@
 # Figure regeneration — robust, from-scratch (2026-06-07)
 
+> **October 2026 note.** This file documents the regeneration harness as written in June 2026. The figures in the
+> published paper are the time-average versions in `figures_timeavg/`, built by `build_figures_timeavg.jl` from the
+> results this harness produces; `figures/` holds the earlier most-favorable-state versions. `dedicated_demand` was
+> re-run in October 2026 after a fix to the competitive-demand logit. See the top-level `README.md`.
+
 Regenerates the paper's four kept figures from scratch with the **fixed engine** (Jun-5 symmetry
 fix + Jun-6 perf optimization), robustly enough to survive the rare **native deadlock** that hung an
 earlier single-process run. One command does everything; everything is saved so figures can be
