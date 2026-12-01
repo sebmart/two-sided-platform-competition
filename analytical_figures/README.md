@@ -1,4 +1,4 @@
-# Four-firm analytical figure
+# Analytical figures: four-firm and two-firm examples
 
 This component reproduces Figure 6a-b of *Labor Cost Free-Riding in the Gig
 Economy* by Zhen Lian, Sébastien Martin, and Garrett van Ryzin: workers' pay and
@@ -6,6 +6,9 @@ firms' profits in the four-firm example. The code was reconstructed from the
 accepted paper's analytical equations during publication preparation; it is not
 the original historical plotting program. The numerical curves are calculated
 from those equations, with independent checks against the accepted figure.
+
+A second script reproduces Figure 2, the two-firm example, with the same
+equilibrium calculation. It is described in the last section.
 
 ## Run
 
@@ -15,6 +18,7 @@ From the repository root, with Python 3.12:
 python3 -m venv analytical_figures/.venv
 analytical_figures/.venv/bin/python -m pip install -r analytical_figures/requirements.txt
 analytical_figures/.venv/bin/python analytical_figures/generate_four_firm_figure.py
+analytical_figures/.venv/bin/python analytical_figures/generate_two_firm_figure.py
 ```
 
 On Windows, use `analytical_figures\.venv\Scripts\python.exe`. The tested
@@ -92,5 +96,50 @@ configurations, and all eight curves against the 104 reference vertices.
 The reference tolerance is $0.00001; observed maximum errors are below
 $0.000001, consistent with the precision saved in the accepted PDFs.
 Failures stop execution with a nonzero exit status. The two-firm closed-form
-checks test the common equilibrium calculation; this component produces only
-the four-firm figure.
+checks in the four-firm script test the common equilibrium calculation; the
+two-firm figure has its own script and checks, described next.
+
+## Two-firm figure (Figure 2)
+
+`generate_two_firm_figure.py` reproduces Figure 2: workers' pay and firms'
+profits when two firms share a fixed total demand. It imports `equilibrium`
+from the four-firm script, so the equations above apply unchanged, and it takes
+the same `--output-dir` option. Like the four-firm script, it was written
+during publication preparation and is not the original plotting program.
+
+Total demand is `mu = mu1 + mu2 = 20` jobs per hour, with `w0=20`, `v=30`, and
+unit job duration. Firm 1's share `mu1/mu` ranges from 0 to 1 over 100 evenly
+spaced points, including both endpoints. Average pay is the demand-weighted
+average `(mu1*p_1 + mu2*p_2)/mu`. A firm with zero demand follows the
+convention above: displayed pay `w0` and zero profit.
+
+| Output | Contents |
+|---|---|
+| `twofirms_price.pdf` | Figure 2, pay panel: pay by firm and average pay |
+| `twofirms_profit.pdf` | Figure 2, profit panel: hourly profit by firm and total profit |
+| `twofirms_price.png`, `twofirms_profit.png` | Preview images |
+| `twofirms_values.csv` | All 100 computed demand shares at full precision |
+| `twofirms_validation.json` | Closed-form checks and comparison with accepted PDF vertices |
+
+`twofirms_values.csv` has one row per demand share:
+
+| Column | Meaning and units |
+|---|---|
+| `share_1` | Firm 1's share of total demand, `mu1/mu` |
+| `completion_rate` | Equilibrium job-completion probability `rho` |
+| `pay_1`, `pay_2` | Pay per job, dollars |
+| `pay_average` | Demand-weighted average pay per job, dollars |
+| `profit_1`, `profit_2` | Each firm's profit, dollars per calendar hour |
+| `profit_total` | Sum of the two firms' profits, dollars per calendar hour |
+
+`data/two_firm_reference_vertices.csv` contains the 600 line vertices of the
+accepted Figure 2 PDFs (six curves, 100 vertices each), with the same columns
+and the same axis-grid conversion as the four-firm reference file. Its `series`
+values are the six pay and profit column names above, and `x` is the demand
+share. It is validation evidence only.
+
+Each run checks the monopoly closed-form solution at shares 0 and 1, the
+symmetric closed-form solution at share 0.5, that swapping the two firms'
+demands swaps their outcomes at all 100 shares, and all six curves against the
+600 reference vertices. The reference tolerance is $0.00001; observed maximum
+errors are below $0.000001.

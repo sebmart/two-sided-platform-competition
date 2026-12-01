@@ -1,6 +1,6 @@
 # Labor Cost Free-Riding in the Gig Economy: simulation code
 
-Simulation code and results for *Labor Cost Free-Riding in the Gig Economy* by Zhen Lian, Sébastien Martin, and Garrett van Ryzin. The code, written in Julia, simulates price, pay, demand, and supply competition between two firms that draw on a shared pool of multi-apping workers (Section 5 and the simulation appendix of the paper).
+Simulation code and results for *Labor Cost Free-Riding in the Gig Economy* by Zhen Lian, Sébastien Martin, and Garrett van Ryzin. The code, written in Julia, simulates price, pay, demand, and supply competition between two firms that draw on a shared pool of multi-apping workers (Section 5 and the simulation appendix of the paper). Two small Python scripts also reproduce the analytical two-firm and four-firm examples (Figures 2 and 6).
 
 ## What is in this repository
 
@@ -12,6 +12,7 @@ Simulation code and results for *Labor Cost Free-Riding in the Gig Economy* by Z
 | `figure_regeneration/figures_timeavg/` | **The four simulation figures that appear in the paper** (`order_of_events.pdf`, `supply_sensitivity.pdf`, `dedicated_supply.pdf`, `dedicated_demand.pdf`), built by `build_figures_timeavg.jl`. Each outcome is summarized by the time average over its terminal cycle. The `compare_*.pdf` and `changes_*.txt` files compare them with the earlier versions. |
 | `figure_regeneration/diagnostics.jl`, `run_diagnostics.sh`, `diagnostics/` | The diagnostics of the numerical procedure: terminal cycles (Table 8) and sensitivity to the queue cap and to the grid (Table 9). `diagnostics/summary.txt` is the output the two tables are read from, and `diagnostics/units/` holds the per-seed outputs. See `figure_regeneration/DIAGNOSTICS_README.md`. |
 | `figure_regeneration/figures/` | The earlier versions of the four figures (June 2026 revision), which summarize each outcome by the most favorable state of its terminal cycle. Kept for comparison; not the figures in the paper. |
+| `analytical_figures/` | **The two analytical examples, Figure 2 (two firms) and Figure 6 (four firms)**: workers' pay and firms' profits as firm 1's demand grows. These figures are not simulations. Two standalone Python scripts, `generate_two_firm_figure.py` and `generate_four_firm_figure.py`, compute them from the paper's equilibrium equations and check the curves against the published figures. They do not use the Julia code. See `analytical_figures/README.md`. |
 | `paper_simulations.jmd`, `results_cap5_32seeds.jld2`, `figures/` | The original November 2024 pipeline and its results (first revision). Kept for the record; superseded by `figure_regeneration/`. |
 
 ## Parameters
@@ -67,6 +68,8 @@ Tables 8 and 9 (Appendix F.5) come from the diagnostics:
 The diagnostics also include checks that the paper does not report (best-response residuals, called `regret`, and three more grid variants). `DIAGNOSTICS_README.md` describes them. The diagnostics text was written during the revision and calls the base-case figure "Figure 4"; it is Figure 3 in the accepted manuscript.
 
 ## Reproducing the figures
+
+The four simulation figures and Tables 8 and 9 use the Julia pipeline described below. Figures 2 and 6 have their own short instructions in `analytical_figures/README.md` (Python 3.12 and matplotlib, a few seconds).
 
 Requires Julia 1.12 (the `Manifest.toml` is resolved for 1.12.6).
 
