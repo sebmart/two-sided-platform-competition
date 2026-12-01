@@ -13,6 +13,7 @@ Simulation code and results for *Labor Cost Free-Riding in the Gig Economy* by Z
 | `figure_regeneration/diagnostics.jl`, `run_diagnostics.sh`, `diagnostics/` | The diagnostics of the numerical procedure: terminal cycles (Table 8) and sensitivity to the queue cap and to the grid (Table 9). `diagnostics/summary.txt` is the output the two tables are read from, and `diagnostics/units/` holds the per-seed outputs. See `figure_regeneration/DIAGNOSTICS_README.md`. |
 | `figure_regeneration/figures/` | The earlier versions of the four figures (June 2026 revision), which summarize each outcome by the most favorable state of its terminal cycle. Kept for comparison; not the figures in the paper. |
 | `paper_simulations.jmd`, `results_cap5_32seeds.jld2`, `figures/` | The original November 2024 pipeline and its results (first revision). Kept for the record; superseded by `figure_regeneration/`. |
+| `analytical_figures/` | Python reconstruction of the analytical four-firm example (Figure 6a-b), with equations, run instructions, numerical CSV export, and validation against the accepted figure. See [its README](analytical_figures/README.md). |
 
 ## Parameters
 
